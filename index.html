@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BenJoang — Games, Local AI &amp; Vision</title>
+  <meta
+    name="description"
+    content="BenJoang 的个人主页与作品集：独立魔塔策略游戏《魔塔救公主·零》、Basalt 本地大模型推理社区贡献、LLM-Graph 持久化 QQ 智能体、突发水体识别与山洪监测平台。"
+  />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="paper-wash" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="nav-wrap">
+    <div class="container nav-bar">
+      <a class="nav-brand" href="#top">
+        <img class="nav-avatar" src="./assets/avatar.png" alt="BenJoang" />
+        <span>BenJoang</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#mota">魔塔·零</a>
+        <a href="#basalt">Basalt</a>
+        <a href="#llm-graph">LLM-Graph</a>
+        <a href="#water">山洪监测</a>
+        <a href="#about">实习与关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          class="pill-link"
+          href="https://github.com/BenJoang"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          aria-label="切换深浅色主题"
+          title="切换深浅色主题"
+        >
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-text">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Masthead: Big Name + Big Sculptural Avatar -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta-line">
+              <span>PORTFOLIO · 2025—2026</span>
+              <span class="sep">/</span>
+              <span>CV · LOCAL AI · INDIE GAME</span>
+            </div>
+
+            <h1 class="hero-name">BenJoang</h1>
+            <p class="hero-serif">
+              <em>Games, Local AI Inference, Persistent Agents &amp; Computer Vision.</em>
+            </p>
+
+            <p class="hero-bio">
+              喜欢把想法做成真正能玩、能跑、能长期在线的系统。作为核心程序推出独立魔塔 RPG
+              <strong>《魔塔救公主·零》</strong>；持续参与开源本地推理引擎 <strong>Basalt</strong> 的
+              Blackwell 硬件基准测试与社区贡献；把自研的 <strong>LLM-Graph</strong> 长期稳定地跑进了日常
+              QQ 群聊；并在工程实践中落地了面向复杂灾害场景的<strong>突发水体识别与山洪监测平台</strong>。
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-ink" href="#mota">浏览作品集 ↓</a>
+              <a
+                class="btn btn-outline"
+                href="https://github.com/BenJoang"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/BenJoang ↗
+              </a>
+              <button
+                class="btn btn-ghost copy-email-trigger"
+                type="button"
+                data-email="benjianglky@foxmail.com"
+              >
+                复制邮箱
+              </button>
+            </div>
+          </div>
+
+          <!-- Big Tactile Avatar Card -->
+          <div class="hero-portrait">
+            <button
+              id="avatar-card"
+              class="portrait-frame"
+              type="button"
+              aria-label="BenJoang 的头像，点击有小彩蛋"
+              title="点一下试试"
+            >
+              <div class="portrait-mat">
+                <img src="./assets/avatar.png" alt="BenJoang 黑白手绘漫画头像" />
+              </div>
+              <div class="portrait-caption">
+                <span class="portrait-handle">@BenJoang</span>
+                <span class="portrait-sub">EST. 2018</span>
+              </div>
+              <span class="comic-pop" id="comic-pop" aria-hidden="true">💢</span>
+            </button>
+            <p class="portrait-note" id="portrait-note">
+              大傻水工作室 · AI 工程与视觉开发者
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Chapter Directory -->
+        <div class="chapter-bar" aria-label="四大作品导览">
+          <a class="chapter-item" href="#mota">
+            <span class="ch-idx">01</span>
+            <div>
+              <strong>魔塔救公主·零</strong>
+              <span>独立游戏 · Windows v1.0.0</span>
+            </div>
+          </a>
+          <a class="chapter-item" href="#basalt">
+            <span class="ch-idx">02</span>
+            <div>
+              <strong>Basalt 推理社区贡献</strong>
+              <span>Blackwell 基准 · 持续跟进</span>
+            </div>
+          </a>
+          <a class="chapter-item" href="#llm-graph">
+            <span class="ch-idx">03</span>
+            <div>
+              <strong>LLM-Graph</strong>
+              <span>QQ 持久应用 · 记忆与桌面端</span>
+            </div>
+          </a>
+          <a class="chapter-item" href="#water">
+            <span class="ch-idx">04</span>
+            <div>
+              <strong>突发水体与山洪监测</strong>
+              <span>EoMT × 光流感知 · 智慧平台</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · 《魔塔救公主·零》 -->
+    <section id="mota" class="chapter reveal">
+      <div class="container">
+        <article class="vitrine vitrine-mota">
+          <div class="vitrine-grid">
+            <div class="vitrine-copy">
+              <div class="eyebrow eyebrow-light">
+                <span>01 / INDIE GAME</span>
+                <span>RPG MAKER XP · RUBY</span>
+              </div>
+
+              <h2 class="chapter-title">《魔塔救公主·零》</h2>
+              <p class="chapter-lead">
+                十种石像，多种搭配。走出属于你的救援路线。
+              </p>
+              <p class="chapter-desc">
+                由<strong>大傻水工作室</strong>打造的像素魔塔策略 RPG（又名「90」），已正式发布一周目
+                <strong>v1.0.0</strong>。玩法在借鉴《新新魔塔》硬核数值规划的同时，围绕
+                <strong>5 种主动 × 5 种被动石像组合</strong>展开；战斗融合敏捷、暴击与怪物特殊能力。我作为核心程序负责战斗系统、行动逻辑与地图内交互控制。
+              </p>
+
+              <dl class="meta-pairs meta-pairs-dark">
+                <div>
+                  <dt>本人职责</dt>
+                  <dd>核心代码（战斗 / 行动 / 地图交互）</dd>
+                </div>
+                <div>
+                  <dt>版本状态</dt>
+                  <dd>Windows v1.0.0 正式版 · 二周目开发中</dd>
+                </div>
+              </dl>
+
+              <div class="action-row">
+                <a
+                  class="btn btn-amber"
+                  href="https://github.com/BenJoang/Mota-save-princess-zero/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  下载 v1.0.0 ↗
+                </a>
+                <a
+                  class="btn btn-dark-ghost"
+                  href="https://github.com/BenJoang/Mota-save-princess-zero"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub 主页
+                </a>
+                <a
+                  class="btn btn-dark-ghost"
+                  href="https://www.bilibili.com/video/BV1NR6JYuESB/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  B 站实况 ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive 3-Frame Game Gallery -->
+            <div class="gallery-box gallery-dark" data-gallery="mota">
+              <div class="gallery-stage">
+                <img
+                  class="gallery-main"
+                  src="./assets/mota-cover.png"
+                  alt="《魔塔救公主·零》标题画面：蓝紫色高塔与游戏主菜单"
+                />
+                <button class="zoom-fab" type="button" aria-label="全屏查看大图">⤢ 放大</button>
+              </div>
+              <div class="gallery-bar">
+                <span class="gallery-caption">标题画面 · 蓝紫色高塔与主菜单</span>
+                <div class="gallery-thumbs">
+                  <button
+                    class="thumb-pill active"
+                    type="button"
+                    data-src="./assets/mota-cover.png"
+                    data-caption="标题画面 · 蓝紫色高塔与主菜单"
+                  >
+                    封面
+                  </button>
+                  <button
+                    class="thumb-pill"
+                    type="button"
+                    data-src="./assets/mota-gameplay-01.png"
+                    data-caption="主塔 1F · 战斗信息面板、钥匙与资源选择"
+                  >
+                    主塔 1F
+                  </button>
+                  <button
+                    class="thumb-pill"
+                    type="button"
+                    data-src="./assets/mota-gameplay-02.png"
+                    data-caption="罪塔 10F · 后期楼层地图布局与属性状态"
+                  >
+                    罪塔 10F
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 · Basalt 开源社区贡献（常青版，不绑定单一版本号） -->
+    <section id="basalt" class="chapter reveal">
+      <div class="container">
+        <article class="vitrine vitrine-forest">
+          <div class="vitrine-grid basalt-grid">
+            <div class="vitrine-copy">
+              <div class="eyebrow eyebrow-jade">
+                <span>02 / OPEN SOURCE · LOCAL LLM INFERENCE</span>
+                <span>NVIDIA BLACKWELL · ONGOING</span>
+              </div>
+
+              <h2 class="chapter-title">Basalt 硬件基准与社区贡献</h2>
+              <p class="chapter-lead">
+                长期追踪 NVIDIA Blackwell 平台上的 MoE 本地推理性能，持续向主仓贡献官方基准 PR。
+              </p>
+              <p class="chapter-desc">
+                深度参与 C++/CUDA 本地大模型推理引擎 <strong>Basalt</strong> 开源社区，随引擎迭代持续在
+                <strong>RTX PRO 6000 Blackwell (96 GiB)</strong> 与 <strong>RTX 5090 (32 GiB · WSL2)</strong>
+                上评测 NVFP4 / MXFP8 量化吞吐、GPU+RAM 混合专家卸载与功耗墙边界，同时基于 Linux
+                systemd、反向隧道与 Nginx 维护公网 OpenAI 兼容推理服务。
+              </p>
+
+              <div class="big-kpi-row">
+                <div class="big-kpi">
+                  <span class="kpi-num">1,000+</span>
+                  <span class="kpi-unit">tok/s</span>
+                  <span class="kpi-cap">Blackwell 单卡 NVFP4 峰值解码实测</span>
+                </div>
+                <div class="big-kpi">
+                  <span class="kpi-num">PRO 6000</span>
+                  <span class="kpi-unit">&amp; 5090</span>
+                  <span class="kpi-cap">双平台 NVFP4 / MXFP8 持续跟进</span>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <a
+                  class="btn btn-jade"
+                  href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3ABenJoang+is%3Amerged"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  查看实时 PR 记录 ↗
+                </a>
+                <a
+                  class="btn btn-dark-ghost"
+                  href="https://github.com/jesdga95/basalt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Basalt 仓库 ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Evergreen Silicon Coverage / Workflow Board -->
+            <div class="silicon-board">
+              <div class="board-head">
+                <div class="board-tabs" role="tablist" aria-label="Basalt 贡献视图">
+                  <button class="board-tab active" type="button" data-board="bench">硬件评测覆盖</button>
+                  <button class="board-tab" type="button" data-board="prs">贡献与部署链路</button>
+                </div>
+                <span class="board-tag">LIVE TRACKING</span>
+              </div>
+
+              <!-- View A: Hardware Coverage -->
+              <div class="board-pane" id="pane-bench">
+                <div class="bench-item">
+                  <div class="bench-top">
+                    <span>RTX PRO 6000 Blackwell <small>96 GiB · NVFP4</small></span>
+                    <strong>1,000+ tok/s</strong>
+                  </div>
+                  <div class="bench-bar"><i style="--p: 100%"></i></div>
+                  <div class="bench-sub">全显存驻留 · 跨版本回归追踪 · 600W / 低功耗墙能效对比</div>
+                </div>
+
+                <div class="bench-item">
+                  <div class="bench-top">
+                    <span>RTX 5090 WSL2 <small>32 GiB · NVFP4</small></span>
+                    <strong>800+ tok/s</strong>
+                  </div>
+                  <div class="bench-bar"><i style="--p: 82%"></i></div>
+                  <div class="bench-sub">消费级旗舰跨系统 WSL2 吞吐与 H2D PCIe 带宽实测</div>
+                </div>
+
+                <div class="bench-item">
+                  <div class="bench-top">
+                    <span>RTX PRO 6000 Blackwell <small>96 GiB · MXFP8</small></span>
+                    <strong>750+ tok/s</strong>
+                  </div>
+                  <div class="bench-bar"><i style="--p: 75%"></i></div>
+                  <div class="bench-sub">高精度 8-bit 浮点量化对比 · 长上下文 Prefill 16K / 64K</div>
+                </div>
+
+                <div class="bench-item">
+                  <div class="bench-top">
+                    <span>RTX 5090 WSL2 <small>32 GiB · MXFP8 混合卸载</small></span>
+                    <strong>GPU + RAM</strong>
+                  </div>
+                  <div class="bench-bar"><i style="--p: 60%"></i></div>
+                  <div class="bench-sub">超显存 MoE 专家主存协同驻留 · 零 SSD 溢出稳定解码</div>
+                </div>
+              </div>
+
+              <!-- View B: Open Source Workflow & Serving -->
+              <div class="board-pane" id="pane-prs" hidden>
+                <div class="pr-grid">
+                  <div class="pr-row">
+                    <span class="pr-id">STEP 01</span>
+                    <span class="pr-txt">拉取最新引擎版本并校验模型权重 SHA-256</span>
+                    <span class="pr-ver">SYNC</span>
+                  </div>
+                  <div class="pr-row">
+                    <span class="pr-id">STEP 02</span>
+                    <span class="pr-txt">在 PRO 6000 / 5090 执行 community 标准化基准</span>
+                    <span class="pr-ver">BENCH</span>
+                  </div>
+                  <div class="pr-row">
+                    <span class="pr-id">STEP 03</span>
+                    <span class="pr-txt">核查功耗、H2D 带宽与版本间回归差异并提交 PR</span>
+                    <span class="pr-ver">PR</span>
+                  </div>
+                  <div class="pr-row">
+                    <span class="pr-id">STEP 04</span>
+                    <span class="pr-txt">systemd + SSH 反向隧道 + Nginx 维护公网推理入口</span>
+                    <span class="pr-ver">SERVE</span>
+                  </div>
+                  <a
+                    class="pr-row"
+                    href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3ABenJoang+is%3Amerged"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="pr-id">GITHUB</span>
+                    <span class="pr-txt">点击前往 GitHub 实时查看我全部已合并的 Basalt PR</span>
+                    <span class="pr-ver">LIVE ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 · LLM-Graph (QQ Persistent Application + Electron Workbench) -->
+    <section id="llm-graph" class="chapter reveal">
+      <div class="container">
+        <article class="vitrine vitrine-paper">
+          <div class="vitrine-grid graph-grid">
+            <!-- Left: Interactive QQ Bot + Architecture Showcase -->
+            <div class="qq-showcase">
+              <div class="qq-chrome">
+                <div class="qq-tabs" role="tablist" aria-label="LLM-Graph 运行模式">
+                  <button class="qq-tab active" type="button" data-qtab="qq">QQ 群聊持久运行</button>
+                  <button class="qq-tab" type="button" data-qtab="arch">存储与桌面工作台</button>
+                </div>
+                <span class="live-chip"><i aria-hidden="true"></i> LIVE IN QQ</span>
+              </div>
+
+              <!-- Pane 1: Realistic QQ Bot Flow -->
+              <div class="qq-pane" id="qpane-qq">
+                <div class="chat-sim">
+                  <div class="chat-msg user">
+                    <span class="chat-who">群友 · QQ 群聊</span>
+                    <p>@小幽幽子 帮我查下刚才聊的那个论文链接，顺便用语音念一下重点</p>
+                  </div>
+                  <div class="chat-trace">
+                    <span>qq_main_graph</span> → <span>注入本群 memory/MEMORY.md</span> → <span>web_search / web_fetch</span> → <span>TTS Skill</span>
+                  </div>
+                  <div class="chat-msg bot">
+                    <span class="chat-who">小幽幽子 · LLM-Graph Runtime</span>
+                    <p>已结合本群长期记忆定位到上下文并抓取原文摘要，重点已整理发送，附带语音回复。</p>
+                  </div>
+                </div>
+
+                <div class="feature-strip">
+                  <div>
+                    <strong>按群隔离长期记忆</strong>
+                    <span>每群独立 <code>MEMORY.md</code>，从 <code>messages.jsonl</code> 滚动提取、合并压缩与自动备份</span>
+                  </div>
+                  <div>
+                    <strong>多模态与多工具</strong>
+                    <span>视觉审图 <code>qq_vl_graph</code>、联网检索抓取、TTS 语音技能与子 Agent 委派</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 2: Workbench & Persistence -->
+              <div class="qq-pane" id="qpane-arch" hidden>
+                <div class="arch-blocks">
+                  <div class="arch-node">
+                    <span class="arch-k">FRONTENDS</span>
+                    <strong>多端统一入口</strong>
+                    <p>QQ 持久机器人（NoneBot / NapCat）、Electron + React 桌面工作台、CLI 终端及飞书等 IM 通道接入。</p>
+                  </div>
+                  <div class="arch-node">
+                    <span class="arch-k">EVENT LOG</span>
+                    <strong>事件溯源持久化</strong>
+                    <p>弃用冗余 checkpointer，以 <code>conversation_events</code> 作为唯一永久事实表，支持 SQLite 与 PostgreSQL 自由切换。</p>
+                  </div>
+                  <div class="arch-node">
+                    <span class="arch-k">MODELS &amp; OPS</span>
+                    <strong>混合模型与可观测性</strong>
+                    <p>本地 vLLM（Qwen）与 DeepSeek API 无缝切换，全异步并发调度，集成两层上下文压缩与 Phoenix 追踪。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Narrative -->
+            <div class="vitrine-copy">
+              <div class="eyebrow">
+                <span>03 / PERSISTENT AI AGENT</span>
+                <span>LANGGRAPH · QQ BOT · ELECTRON</span>
+              </div>
+
+              <h2 class="chapter-title">LLM-Graph</h2>
+              <p class="chapter-lead">
+                不止停留在 Demo —— 已经在 QQ 群聊里长期稳定运行的自研多节点智能体。
+              </p>
+              <p class="chapter-desc">
+                从底层状态流转亲手梳理并实现的个人 Agent 引擎。通过 <code>qq_main_graph</code> 驱动日常 QQ
+                群聊机器人持续在线，具备<strong>每群独立的 Markdown 长期记忆压缩与注入</strong>、识图、TTS
+                语音和联网检索能力；同时配套 <strong>Electron + React 桌面工作台</strong>、SQLite/PostgreSQL
+                对话事件库，并支持飞书等 IM 通道的轻量接入。
+              </p>
+
+              <div class="mini-pill-list">
+                <span>LangGraph</span>
+                <span>QQ 持久在线</span>
+                <span>MEMORY.md 记忆压缩</span>
+                <span>Electron + React</span>
+                <span>SQLite / PostgreSQL</span>
+                <span>vLLM / DeepSeek</span>
+              </div>
+
+              <div class="action-row">
+                <a
+                  class="btn btn-ink"
+                  href="https://github.com/BenJoang/LLM-Graph"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LLM-Graph 源码 ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · 突发水体识别与山洪监测平台 -->
+    <section id="water" class="chapter reveal">
+      <div class="container">
+        <article class="vitrine vitrine-paper">
+          <div class="water-top">
+            <div>
+              <div class="eyebrow">
+                <span>04 / COMPUTER VISION &amp; SMART MONITORING</span>
+                <span>EoMT (DINOv3-L) · OPTICAL FLOW · FULL-STACK</span>
+              </div>
+              <h2 class="chapter-title">突发水体识别与山洪监测平台</h2>
+            </div>
+            <span class="soft-badge">科研工程落地 · 公开样例脱敏展示</span>
+          </div>
+
+          <div class="water-grid">
+            <!-- Real 4-Scene CV Result Showcase (Clean, no verbose caption text underneath) -->
+            <div class="gallery-box gallery-light" data-gallery="water">
+              <div class="gallery-stage stage-wide">
+                <img
+                  class="gallery-main"
+                  src="./assets/water-flow.jpg"
+                  alt="光流与视觉分割联合水体识别效果"
+                />
+                <button class="zoom-fab" type="button" aria-label="全屏查看识别效果">⤢ 放大</button>
+              </div>
+
+              <div class="visual-thumb-strip" role="tablist" aria-label="切换四个识别场景">
+                <button
+                  class="img-thumb active"
+                  type="button"
+                  data-src="./assets/water-flow.jpg"
+                  data-caption="WAFT 光流动力学 × EoMT 水体联合感知"
+                >
+                  <img src="./assets/water-flow.jpg" alt="光流与分割联合识别" loading="lazy" />
+                  <span>光流 × 分割</span>
+                </button>
+                <button
+                  class="img-thumb"
+                  type="button"
+                  data-src="./assets/water-debris.jpg"
+                  data-caption="泥石流块石前锋精准分割"
+                >
+                  <img src="./assets/water-debris.jpg" alt="泥石流识别" loading="lazy" />
+                  <span>泥石流前锋</span>
+                </button>
+                <button
+                  class="img-thumb"
+                  type="button"
+                  data-src="./assets/water-flood.jpg"
+                  data-caption="山区峡谷湍急山洪大水面识别"
+                >
+                  <img src="./assets/water-flood.jpg" alt="山洪识别" loading="lazy" />
+                  <span>峡谷山洪</span>
+                </button>
+                <button
+                  class="img-thumb"
+                  type="button"
+                  data-src="./assets/water-tunnel.jpg"
+                  data-caption="地下施工隧道掌子面突涌水瞬时识别"
+                >
+                  <img src="./assets/water-tunnel.jpg" alt="隧道突涌水识别" loading="lazy" />
+                  <span>隧道突涌水</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Punchy High-Level Highlights -->
+            <div class="water-side">
+              <p class="chapter-desc">
+                面向<strong>泥石流、山洪与隧道突涌水</strong>三类极端突发涉水灾害，从零打通
+                <strong>多场景数据构建 → 时序视觉感知 → 轻量化部署 → 智慧监测大屏</strong>完整工程闭环，在弱光、遮挡与复杂背景干扰下稳定锁定真实来流与水位变化。
+              </p>
+
+              <div class="impact-metrics">
+                <div class="impact-cell">
+                  <strong>97% mIoU</strong>
+                  <span>11,000+ 自建多场景测试集精度</span>
+                </div>
+                <div class="impact-cell">
+                  <strong>2.07× 加速</strong>
+                  <span>ONNX 量化 + Token Merging 部署</span>
+                </div>
+                <div class="impact-cell">
+                  <strong>光流 × 视觉融合</strong>
+                  <span>WAFT 时序约束叠加 EoMT / SegFormer，显著抑制静态误检与边界闪烁</span>
+                </div>
+                <div class="impact-cell">
+                  <strong>二三维融合测流</strong>
+                  <span>点云与单应性视觉测流联动五级预警与 Vue 3 智慧监测大屏</span>
+                </div>
+              </div>
+
+              <div class="mini-pill-list">
+                <span>EoMT / DINOv3-L</span>
+                <span>SegFormer / DEVA</span>
+                <span>WAFT Optical Flow</span>
+                <span>ONNX + Token Merging</span>
+                <span>二三维点云测流</span>
+                <span>Vue 3 监测平台</span>
+              </div>
+
+              <div class="action-row">
+                <a
+                  class="btn btn-outline"
+                  href="https://floodwarn.cn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  访问监测平台 floodwarn.cn ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compact Editorial About & Internships -->
+    <section id="about" class="about-section reveal">
+      <div class="container">
+        <div class="about-layout">
+          <div>
+            <div class="eyebrow"><span>INTERNSHIPS &amp; ABOUT</span></div>
+            <h2 class="about-heading">在做东西的过程中，把技术扎深。</h2>
+            <p class="about-text">
+              聚焦计算机视觉、工程智能感知与 AI Agent 系统。从手写像素魔塔的核心战斗脚本，到把视觉模型装上机器狗走进隧道、将突发水体感知接入山洪预警平台，再到折腾 Blackwell 显卡的极限推理速度与长期在线的 QQ 智能体——最享受的始终是系统真正跑通并落地使用的那一刻。
+            </p>
+          </div>
+
+          <div class="ledger">
+            <div class="ledger-row">
+              <span class="ledger-k">2026.07 – 09</span>
+              <div class="ledger-v">
+                <strong>上海神工智航软件科技有限公司 · 感知算法实习生</strong>
+                <p>负责宇树机器狗隧道自主巡检视觉感知：基于 SAM3 构建 ~7,000 张工程数据集，落地目标检测、突涌水分割及 RGB-Depth 相对定位，在高速隧道段实践达 95%+ 正确识别率。</p>
+              </div>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-k">2023.06 – 07</span>
+              <div class="ledger-v">
+                <strong>上海勘察设计研究院（集团）有限公司 · 测量员实习生</strong>
+                <p>参与上海地铁 12 号线站点三维点云扫描与建模（CloudCompare / CAD），并基于 ArcGIS 完成地铁 21 号线约 1,000 份在建航拍图标注与机器学习数据整理。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <p class="footer-kicker">GET IN TOUCH</p>
+          <h2>想聊聊游戏、大模型推理、视觉项目，或者合作与机会？</h2>
+        </div>
+        <div class="action-row">
+          <button
+            class="btn btn-ink copy-email-trigger"
+            type="button"
+            data-email="benjianglky@foxmail.com"
+          >
+            复制邮箱
+          </button>
+          <a
+            class="btn btn-outline"
+            href="https://github.com/BenJoang"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub @BenJoang ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> BenJoang</span>
+        <span>Crafted with HTML, CSS &amp; Vanilla JS · Hosted on GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Fullscreen Lightbox with Keyboard Arrow Navigation -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="lightbox-backdrop" data-close-lb></div>
+    <figure class="lightbox-dialog">
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <figcaption class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <div class="lb-controls">
+          <button id="lb-prev" class="lb-btn" type="button" aria-label="上一张">←</button>
+          <button id="lb-next" class="lb-btn" type="button" aria-label="下一张">→</button>
+          <button class="lb-btn" type="button" data-close-lb>ESC 关闭</button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
